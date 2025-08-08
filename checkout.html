@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="checkout.js" defer></script>
+    <link rel="stylesheet" href="src/output.css" />
+    <title>Checkout</title>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <header class="bg-white shadow-md">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-green-600">Supermercado</h1>
+        <nav class="space-x-4">
+          <a href="index.html" class="text-gray-700 hover:text-green-600"
+            >Inicio</a
+          >
+          <a href="catalogo.html" class="text-gray-700 hover:text-green-600"
+            >Catálogo</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido -->
+    <main class="max-w-4xl mx-auto px-4 py-10">
+      <h2 class="text-3xl font-bold mb-6 text-green-700">Confirmar Compra</h2>
+
+      <!-- Resumen -->
+      <section class="mb-8">
+        <h3 class="text-xl font-semibold mb-4">Resumen del Pedido</h3>
+        <div id="resumen-carrito" class="space-y-4">
+          <!-- Items generados con JS -->
+        </div>
+        <p class="text-right text-lg font-bold mt-4 text-green-800">
+          Total: S/ <span id="total-checkout">0.00</span>
+        </p>
+      </section>
+
+      <!-- Formulario -->
+      <section>
+        <form id="checkout-form" class="space-y-4">
+          <input
+            type="text"
+            id="direccion"
+            class="w-full p-3 border rounded"
+            placeholder="Dirección de entrega"
+            required
+          />
+          <textarea
+            id="nota"
+            rows="3"
+            class="w-full p-3 border rounded"
+            placeholder="Notas adicionales (opcional)"
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700"
+          >
+            Confirmar compra
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-6 mt-10">
+      <div class="text-center text-sm text-gray-500">
+        &copy; 2025 Supermercado Online. Todos los derechos reservados.
+      </div>
+    </footer>
+  </body>
+</html>

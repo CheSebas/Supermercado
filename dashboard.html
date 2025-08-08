@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="dashboard.js" defer></script>
+    <link rel="stylesheet" href="src/output.css" />
+    <title>Dashboard</title>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+      <aside class="w-64 bg-green-700 text-white flex flex-col p-4">
+        <h2 class="text-2xl font-bold mb-6">Admin Panel</h2>
+        <nav class="space-y-2">
+          <button
+            class="w-full text-left hover:bg-green-600 p-2 rounded"
+            onclick="mostrarSeccion('productos')"
+          >
+            Productos
+          </button>
+          <button
+            class="w-full text-left hover:bg-green-600 p-2 rounded"
+            onclick="mostrarSeccion('usuarios')"
+          >
+            Usuarios
+          </button>
+          <button
+            class="w-full text-left hover:bg-green-600 p-2 rounded"
+            onclick="mostrarSeccion('ventas')"
+          >
+            Ventas
+          </button>
+          <button
+            id="logout-btn"
+            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+          >
+            Cerrar sesión
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-8 overflow-y-auto">
+        <!-- Productos -->
+        <section id="productos" class="hidden">
+          <h3 class="text-2xl font-bold mb-4">Gestión de Productos</h3>
+          <button
+            onclick="abrirModalProducto()"
+            class="bg-green-600 text-white px-4 py-2 rounded mb-4"
+          >
+            Agregar Producto
+          </button>
+          <div id="lista-productos" class="space-y-4"></div>
+        </section>
+
+        <!-- Usuarios -->
+        <section id="usuarios" class="hidden">
+          <h3 class="text-2xl font-bold mb-4">Gestión de Usuarios</h3>
+          <button
+            onclick="abrirModalUsuario()"
+            class="bg-green-600 text-white px-4 py-2 rounded mb-4"
+          >
+            Agregar Usuario
+          </button>
+          <div id="lista-usuarios" class="space-y-4"></div>
+        </section>
+
+        <!-- Ventas -->
+        <section id="ventas" class="hidden">
+          <h3 class="text-2xl font-bold mb-4">Historial de Ventas</h3>
+          <div id="lista-ventas" class="space-y-4"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal para nuevo producto -->
+    <div
+      id="modal-producto"
+      class="fixed flex inset-0 bg-transparent backdrop-blur-sm hidden justify-center items-center"
+    >
+      <div class="bg-white p-6 rounded w-full max-w-md">
+        <h4 class="text-xl font-bold mb-4">Nuevo Producto</h4>
+        <form id="form-producto" class="space-y-3">
+          <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="text"
+            id="descripcion"
+            placeholder="Descripción"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="number"
+            id="precio"
+            placeholder="Precio"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="number"
+            id="stock"
+            placeholder="Stock"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="text"
+            id="categoria"
+            placeholder="Categoría"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <button class="w-full bg-green-700 text-white py-2 rounded">
+            Guardar
+          </button>
+        </form>
+        <button
+          onclick="cerrarModalProducto()"
+          class="text-red-600 mt-4 block w-full"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal para nuevo usuario -->
+    <div
+      id="modal-usuario"
+      class="fixed flex inset-0 bg-transparent backdrop-blur-sm hidden justify-center items-center"
+    >
+      <div class="bg-white p-6 rounded w-full max-w-md">
+        <h4 class="text-xl font-bold mb-4">Nuevo Usuario</h4>
+        <form id="form-usuario" class="space-y-3">
+          <input
+            type="text"
+            id="nombre_usuario"
+            placeholder="Nombre de usuario"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="text"
+            id="nombre_completo"
+            placeholder="Nombre completo"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="email"
+            id="correo"
+            placeholder="Correo"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <input
+            type="text"
+            id="telefono"
+            placeholder="Teléfono"
+            required
+            class="w-full p-2 border rounded"
+          />
+          <select id="rol" required class="w-full p-2 border rounded">
+            <option value="">Seleccionar rol</option>
+            <option value="administrador">Administrador</option>
+            <option value="cliente">Cliente</option>
+          </select>
+          <button class="w-full bg-green-700 text-white py-2 rounded">
+            Guardar
+          </button>
+        </form>
+        <button
+          onclick="cerrarModalUsuario()"
+          class="text-red-600 mt-4 block w-full"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
